@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Zexx Clan | by Kenzz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;600&display=swap');
+        
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-gaming { font-family: 'Orbitron', sans-serif; }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .success-animation {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <h1 class="font-gaming text-3xl font-bold tracking-tighter text-blue-500">ZEXX CLAN</h1>
+            <p class="text-gray-400 text-sm uppercase tracking-widest">Tournament by Kenzz</p>
+        </div>
+
+        <div id="registrationCard" class="glass-card rounded-3xl p-8 shadow-2xl">
+            <form id="regForm" class="space-y-5">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-blue-400 mb-2">Nama Lengkap / Nickname</label>
+                    <input type="text" id="nama" required placeholder="Masukkan nama..." 
+                        class="w-full bg-slate-900/50 border border-slate-700 rounded-xl p-4 focus:outline-none focus:border-blue-500 transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-blue-400 mb-2">Umur</label>
+                    <input type="number" id="umur" required placeholder="Contoh: 17" 
+                        class="w-full bg-slate-900/50 border border-slate-700 rounded-xl p-4 focus:outline-none focus:border-blue-500 transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-blue-400 mb-2">Gender</label>
+                    <select id="gender" required class="w-full bg-slate-900/50 border border-slate-700 rounded-xl p-4 focus:outline-none focus:border-blue-500 transition-all appearance-none">
+                        <option value="" disabled selected>Pilih Gender</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 py-4 rounded-xl font-bold uppercase tracking-widest shadow-lg shadow-blue-600/30 transition-all active:scale-95 mt-4">
+                    Daftar Sekarang
+                </button>
+            </form>
+        </div>
+
+        <div id="successMessage" class="hidden glass-card rounded-3xl p-8 text-center success-animation shadow-2xl border-green-500/50">
+            <div class="text-5xl mb-4">✅</div>
+            <h2 class="text-xl font-bold mb-2">Pendaftaran Turnamen Zexx Clan Berhasil!</h2>
+            <p class="text-gray-400 text-sm mb-6">Terima kasih sudah mendaftar. Silakan bergabung ke saluran resmi kami untuk info selanjutnya.</p>
+            
+            <a href="https://whatsapp.com/channel/0029Vb7za6rJ93wPOGzAV62V" target="_blank" 
+                class="inline-block w-full bg-green-600 hover:bg-green-500 text-white font-bold py-4 rounded-xl transition-all shadow-lg shadow-green-600/20">
+                Buka Saluran WhatsApp
+            </a>
+        </div>
+
+        <footer class="text-center mt-8 text-gray-500 text-[10px] uppercase tracking-widest">
+            &copy; 2026 Zexx Clan • Managed by Kenzz
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('regForm');
+        const card = document.getElementById('registrationCard');
+        const success = document.getElementById('successMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Animasi transisi
+            card.classList.add('hidden');
+            success.classList.remove('hidden');
+        });
+    </script>
+
+</body>
+</html>
